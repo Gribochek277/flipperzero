@@ -1,0 +1,18 @@
+repository: serhii/flipperzero
+commit: 8e64a695a57ae22bb1cb0ecdcefc03583b4b970a
+date: 2026-10-05T23:46:22+03:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+env: self-contained pi setup — project extension symlink + aio-board skill
+.pi/extensions/flipperzero is a relative symlink to extension/, so pi started
+from the repo root loads the Flipper/Marauder tools here and nowhere else.
+aio-board moved in from the global agent skills dir; it stays model-visible
+inside this project and no longer costs context anywhere else.
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
