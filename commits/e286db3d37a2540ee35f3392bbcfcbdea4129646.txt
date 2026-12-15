@@ -1,0 +1,21 @@
+repository: serhii/flipperzero
+commit: e286db3d37a2540ee35f3392bbcfcbdea4129646
+date: 2026-12-15T21:17:50+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+Add dev/watch-feedback.ts: RX watch loop with LED+vibro detection feedback
+Sweeps 433.92 ISM, PMR446 CH1/2/3/8 (external CC1101) and 868.3/868.95
+(internal radio) with decoded RX windows. Every detection fires the
+Flipper green LED + vibration motor — the CLI equivalent of the Sub-GHz
+app's receive notification (sequence_blink_cyan_10 / note_c6 in
+subghz_scene_receiver.c). The CLI has no sound path, so the app's
+speaker beep is not reproducible. FM voice stays undetectable on this
+hardware (no analog demod in stock firmware).
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
