@@ -1,0 +1,14 @@
+repository: serhii/flipperzero
+commit: a7d004c8639ffb2fcd2a2012924abaef83efd1c2
+date: 2026-12-15T13:00:30+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+dev/scan-pmr446: use valid 'subghz rx <freq> <dev>' (stock CLI has no rx raw); detect illegal-option instead of silent false-quiet
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
