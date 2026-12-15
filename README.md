@@ -1,7 +1,7 @@
 > Sanitized mirror of Forgejo `serhii/flipperzero`. Source code is not published here.
 >
 > Commit texts: `commits/`. Need the code? Email: sergeyalpatov1@gmail.com
-> Source: Forgejo `serhii/flipperzero` | Synced: 2026-12-15T11:59:00Z
+> Source: Forgejo `serhii/flipperzero` | Synced: 2026-12-15T17:15:22Z
 
 ---
 
@@ -208,16 +208,33 @@ the commands are denied by the guard (deny list above).
 |---|---|---|---|
 | `flipper_status` `flipper_help` `flipper_sd_list` `flipper_sd_tree` `flipper_sd_read` | low | — | device state / CLI help / storage browsing + read |
 | `flipper_ir_rx` `flipper_subghz_rx` `flipper_nfc_scan` `flipper_rfid_read` `flipper_ikey_read` `flipper_gpio_read` | low | — | receive/scan only — the radios only LISTEN |
+| `flipper_subghz_rx_raw` `flipper_subghz_decode_raw` | low | — | raw Sub-GHz timing capture / decode a saved `.raw` file — receive-only |
+| `flipper_apps_list` | low | — | `loader list` — firmware-built-in apps only; user `.fap` files launch by full path (`flipper_loader_open` with `/ext/apps/.../x.fap`) |
+| `flipper_badusb_list` `flipper_badusb_read` `flipper_badusb_validate` | low | — | manage `/ext/badusb` DuckyScript files; validate runs the host-side token check (FW 1.5.1 parser semantics). NO CLI executes a script — only the device's BadUSB app does, from its own UI |
+| `flipper_led_set` `flipper_vibro_set` | low | — | cosmetic: backlight color / vibration motor |
 | `flipper_write` | confirm | path + size | text file to storage (16 KiB cap, verbatim, read-back verified) |
+| `flipper_write_binary` | confirm | path + size + md5 | **binary file** (base64 param, 256 KiB cap) via `storage write_chunk`, md5-verified on device — this is how `.fap` files ship |
+| `flipper_storage_mkdir` | confirm | path | create a folder on the device |
+| `flipper_storage_remove` | confirm | path | **destructive** file delete |
 | `flipper_ir_tx` | confirm | protocol/address/command | **a REAL IR signal** from the device's IR LED |
+| `flipper_ir_tx_raw` | confirm | frequency/duty/samples | **a REAL RAW IR burst** (timing-level, `ir tx RAW F:.. DC:..`) |
 | `flipper_subghz_tx_file` | confirm | path + repeats | **a REAL Sub-GHz transmission** (replay of a .sub file) |
+| `flipper_subghz_tx` | confirm | key/freq/te/repeats/device | **a REAL Sub-GHz Princeton burst** (raw hex key + pulse width — gate openers, sockets) |
 | `flipper_nfc_emulate` | confirm | path + duration | **RF emission** — the device acts as a saved NFC tag |
+| `flipper_nfc_field` | confirm | on/off + duration | **continuous RF field** on the NFC antenna (`nfc field on`) |
+| `flipper_rfid_write` | confirm | key type + data | **programs a 125 kHz card** (`rfid write`) |
+| `flipper_rfid_emulate` | confirm | key type + data | **RF emission** — emulates a 125 kHz card (`rfid emulate`) |
+| `flipper_gpio_set` | confirm | pin + level | **drives a REAL pin** on the expansion connector (`gpio set`) |
+| `flipper_gpio_mode` | confirm | pin + direction | sets a REAL pin as input/output (`gpio mode`) |
+| `flipper_badusb_write` | confirm | file name + content | writes a DuckyScript file to `/ext/badusb`; dangerous STRING payloads produce warnings — review before running on the device |
+| `flipper_badusb_delete` | confirm | file name | deletes a DuckyScript file |
 | `flipper_loader_open` | confirm | app name | launches an app on the device (UI switches; some apps close only manually) |
 | `marauder_bridge_open` | confirm | bridge setup (the user must be at the Flipper screen) | opens the GPIO app on the Flipper; the user starts the USB-UART Bridge scene |
 | `marauder_bridge_close` | low | — | verifies the Flipper CLI is back, clears the bridge state |
 | `marauder_status` `marauder_list` `marauder_save` `marauder_stop` | low | — | version/help/settings, AP tables, the device saving its own SD, `stopscan` (idempotent) |
 | `marauder_scan_ap` | low | — | the radio SCANS (receive-only), then the device's AP table |
 | `marauder_sniff` | confirm | mode + channel + duration (+ attack-class dialog for `aggressive`) | pmkid/sae/beacon listen passively; `deauth` listens for deauth frames; **`aggressive: true` TRANSMITS deauths** (pmkid only, explicit channel required, own attack-class dialog) |
+| `marauder_command` | mixed | raw escape hatch: read-only whitelist (`help`, `list`, `status`, `scanall`, `scansta`, `save`, `channel`, …) runs free; **everything else** (attack-class: `deauth`, `beacon`, `jammer`, `karma`, `mana`, `pwn`, …) requires the confirm dialog and fails closed without UI; streaming commands get the pre-`stopscan` + capture-window + post-`stopscan` treatment | any raw Marauder CLI command the dedicated tools do not cover |
 | (deny-listed commands) | block | — | `factory_reset`, `storage format`, `crypto store_key`, `start_rpc_session` — never sent, by any tool |
 
 The confirm/decline/no-UI paths are covered without hardware by the E2E

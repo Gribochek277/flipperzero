@@ -1,0 +1,34 @@
+repository: serhii/flipperzero
+commit: 709cfd83003d2ff24352f4f5cfda201fb974dc22
+date: 2026-12-15T19:15:17+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+Add 21 Flipper CLI tools, marauder_command, DuckyScript validator; deploy UART Bridge fap
+- extension/tools.ts: 21 new tools (write_binary, storage mkdir/remove,
+  apps_list, ir_tx_raw, subghz rx_raw/decode_raw/tx, nfc_field,
+  rfid write/emulate, gpio set/mode, led/vibro, badusb list/read/
+  validate/write/delete) — confirm-gated where they touch real hardware,
+  fail closed without UI; 36 flipper_* tools total
+- extension/marauder-tools.ts: marauder_command raw escape hatch
+  (read-only whitelist free, attack-class confirm-gated, pre/post
+  stopscan for streaming commands)
+- extension/ducky-validate.ts: standalone DuckyScript validator mirroring
+  the FW 1.5.1 parser (verified against ducky_script_commands.c: RELEASE/
+  MEDIA take args, GLOBE none, single chars valid via layout, trailing
+  tokens ignored); 62 unit checks in dev/test-ducky.ts
+- dev/deploy-uart-bridge.ts: deploys fap/uart_bridge/dist/uart_bridge.fap
+  via storage write_chunk + md5 verify — DONE on device (4732 B,
+  md5 48b8950d70f5989106d9abf51ff477a2)
+- fix user-fap launch docs: loader list only prints firmware-built-in
+  tables; user .fap files launch by FULL PATH (loader.c 'check Faps')
+- typecheck now works: local typescript + symlinked pi SDK types;
+  fixed 22 latent errors in dev/ mocks (ExtensionToolContext)
+- README risk table + flipperagent-review.md statuses updated
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
