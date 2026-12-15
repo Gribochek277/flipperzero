@@ -1,0 +1,14 @@
+repository: serhii/flipperzero
+commit: e38073de518ce9e3c31aa529bc22155c3afb9000
+date: 2026-12-15T12:47:37+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+tools: flipper_subghz_rx gains device param (0=internal, 1=AIO board CC1101_EXT)
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
