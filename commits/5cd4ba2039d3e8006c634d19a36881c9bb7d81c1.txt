@@ -1,0 +1,23 @@
+repository: serhii/flipperzero
+commit: 5cd4ba2039d3e8006c634d19a36881c9bb7d81c1
+date: 2026-12-15T19:45:45+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+UART Bridge live-check results: dual-CDC verified, loader close caveat
+Live check on device (FW 1.5.1), 2026-12-15:
+- launch by full path works: loader open "/ext/apps/GPIO/uart_bridge.fap"
+- device re-enumerates into dual-CDC: if00 = Flipper CLI (new ttyACM
+  number, engine's by-id resolution follows it), if02 = bridge port
+- Flipper CLI stays alive while the app runs — the goal of the custom app
+- BACK exits cleanly and restores single-CDC USB mode
+- loader close does NOT stop the app (no FuriSignalExit handler)
+
+Docs: fap/uart_bridge/README.md + README.md transport table updated.
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com

@@ -1,7 +1,7 @@
 > Sanitized mirror of Forgejo `serhii/flipperzero`. Source code is not published here.
 >
 > Commit texts: `commits/`. Need the code? Email: sergeyalpatov1@gmail.com
-> Source: Forgejo `serhii/flipperzero` | Synced: 2026-12-15T17:15:22Z
+> Source: Forgejo `serhii/flipperzero` | Synced: 2026-12-15T17:45:50Z
 
 ---
 
@@ -264,6 +264,16 @@ Transports (ticket #9-#10):
 |---|---|---|
 | Flipper USB-UART Bridge (GPIO app scene) | **the path on the AIO board V1.4** | its USB-C is the ESP32-S2 native USB (no UART bridge chip) — the port never enumerates in normal operation |
 | Direct USB (`PI_MARAUDER_PORT` / auto-discovery) | Marauder builds with a real USB-UART (CH340/CP2102) | same tools, same profile |
+
+Alternative to the stock scene: the custom **UART Bridge** app
+(`fap/uart_bridge/`, deployed at `/ext/apps/GPIO/uart_bridge.fap`) runs the
+same bridge in dual-CDC mode — channel 0 stays the Flipper CLI, channel 1 is
+the Marauder port, both alive at once. Launch: `loader open
+"/ext/apps/GPIO/uart_bridge.fap"` (user `.fap` files launch by full path;
+`loader list` only shows firmware-built-in apps). Exit: BACK on the device
+(`loader close` does not work — no exit-signal handler). The device
+re-enumerates while it runs; the CLI moves to a new ttyACM number and the
+engine's by-id resolution follows it.
 
 While the bridge is active every `flipper_*` tool refuses with "Flipper
 suspended, bridge active" and the Marauder tools take over. Active
