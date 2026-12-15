@@ -1,0 +1,22 @@
+repository: serhii/flipperzero
+commit: 49e40cc28e7fb0e30fbb26a8d8fdf368b13812c0
+date: 2026-12-15T13:58:54+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+Add UART Bridge .fap (dual-CDC Marauder bridge) from FlipperAgent + review
+- fap/uart_bridge/: app source (MIT, jonastbrg/FlipperAgent), README with
+  build/install steps, prebuilt debug .fap for FW 1.5.1 (API 88.2, built
+  with ufbt 0.2.6 against tag 1.5.1 = commit 9e810dc = device firmware)
+- The app keeps the Flipper CLI alive on CDC ch0 while the Marauder bridge
+  runs on CDC ch1; the stock GPIO bridge suspends the CLI instead.
+- docs/flipperagent-review.md: module-by-module comparison, findings about
+  our code (text-only flipper_write vs storage write_chunk; their stale
+  'scanap' vs our correct 'scanall'), adoption plan P0-P4.
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
