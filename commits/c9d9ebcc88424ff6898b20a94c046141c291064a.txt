@@ -1,0 +1,14 @@
+repository: serhii/flipperzero
+commit: c9d9ebcc88424ff6898b20a94c046141c291064a
+date: 2026-12-15T12:19:57+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+docs: AIO Board V1.4 manual excerpts (switches, flashing, sources)
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
