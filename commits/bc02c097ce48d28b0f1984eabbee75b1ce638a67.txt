@@ -1,0 +1,14 @@
+repository: serhii/flipperzero
+commit: bc02c097ce48d28b0f1984eabbee75b1ce638a67
+date: 2026-12-15T12:50:22+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: main
+
+message:
+dev: PMR446 16-channel passive activity scan (CC1101_EXT)
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
